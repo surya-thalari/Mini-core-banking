@@ -1,0 +1,28 @@
+package com.banking.account.feign;
+
+import lombok.AllArgsConstructor;
+import lombok.Builder;
+import lombok.Data;
+import lombok.NoArgsConstructor;
+import org.springframework.cloud.openfeign.FeignClient;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+
+@FeignClient(name = "notification-service", fallback = NotificationClientFallback.class)
+public interface NotificationClient {
+
+    @PostMapping("/api/notifications/send")
+    void sendNotification(@RequestBody NotificationClient.NotificationRequest request);
+
+    @Data
+    @Builder
+    @NoArgsConstructor
+    @AllArgsConstructor
+    class NotificationRequest {
+        private Long userId;
+        private String email;
+        private String title;
+        private String message;
+        private String type;
+    }
+}
